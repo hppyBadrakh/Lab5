@@ -2,9 +2,9 @@ name: CI
 
 on:
   pull_request:
-    branches: [m6-styles, m6-ddd, m7-distributed, m7-quality]
+    branches: [m6-styles, m6-ddd, m7-distributed, m7-quality, m8-architecture-doc]
   push:
-    branches: [m6-styles, m6-ddd, m7-distributed, m7-quality]
+    branches: [m6-styles, m6-ddd, m7-distributed, m7-quality, m8-architecture-doc]
 
 permissions:
   contents: read
@@ -61,12 +61,38 @@ jobs:
           distribution: temurin
           java-version: '25'
           cache: maven
-      # ArchUnit: hexagon (ADR-0006), distributed slice (ADR-0007) and resilience placement (ADR-0008).
+      # ArchUnit: hexagon (ADR-0006), distributed slice (ADR-0007), resilience placement (ADR-0008)
+      # and the M3 documentation fitness test (Week 12).
       - run: ./mvnw -B test -Dtest='*ArchitectureFitnessTest'
+
+  verify-m3-docs:
+    name: M3 documentation gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Fast check without Java: the M3 documents exist, contain no placeholder, and there are at least 3 ADRs.
+      - name: Check arc42, risks, ATAM walk, M3 archive and ADRs
+        run: |
+          python3 - <<'PY'
+          import glob, pathlib, re, sys
+          required = ['docs/arc42/index.md', 'docs/arc42/risks.md', 'docs/atam-walk.md', 'docs/m3-architecture-document.md']
+          failed = False
+          for name in required:
+              path = pathlib.Path(name)
+              if not path.exists():
+                  print(f'missing: {name}'); failed = True
+              elif re.search(r'\bTBD\b', path.read_text(encoding='utf-8')):
+                  print(f'placeholder TBD left in: {name}'); failed = True
+          adrs = glob.glob('docs/adr/[0-9][0-9][0-9][0-9]-*.md')
+          print(f'ADRs found: {len(adrs)}')
+          if len(adrs) < 3:
+              print('fewer than 3 ADRs'); failed = True
+          sys.exit(1 if failed else 0)
+          PY
 
   verify:
     name: Full verify
-    needs: [test-domain, test-mitigations, verify-architecture]
+    needs: [test-domain, test-mitigations, verify-architecture, verify-m3-docs]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
