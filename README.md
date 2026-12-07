@@ -93,11 +93,16 @@ This starts the jar with each configuration, applies the load with `loadtest/Loa
 | `infrastructure.resilience.gateway` | `ExternalPaymentClient` and the `SimulatedPaymentGatewayClient` used until a real provider is connected |
 | `export` | Bonus Pipe-and-Filter CSV pipeline (depends on the domain only) |
 
-`HexagonalArchitectureFitnessTest`, `DistributedSliceArchitectureFitnessTest` and `QualityArchitectureFitnessTest` enforce these rules with ArchUnit.
+`HexagonalArchitectureFitnessTest`, `DistributedSliceArchitectureFitnessTest` and `QualityArchitectureFitnessTest` enforce these rules with ArchUnit. `M3DocumentationAndArchitectureFitnessTest` also checks the domain's purity and that the Milestone 3 documentation is complete and has no placeholders.
 
 ## Documents
 | Document | Contents |
 |---|---|
+| [docs/m3-architecture-document.md](docs/m3-architecture-document.md) | **Start here.** Milestone 3 archive: pinned commit, running URLs, links to everything below |
+| [docs/arc42/index.md](docs/arc42/index.md) | arc42 architecture description, all 12 sections |
+| [docs/arc42/risks.md](docs/arc42/risks.md) | Live risk register (RISK-01 to RISK-05) and reflection |
+| [docs/atam-walk.md](docs/atam-walk.md) | ATAM-Light walk: sensitivity points, three trade-offs with mitigations |
+| [docs/adr/README.md](docs/adr/README.md) | ADR index (0001, 0005 to 0009) |
 | [docs/contexts.md](docs/contexts.md) | Context map and ubiquitous language |
 | [docs/service-decomposition.md](docs/service-decomposition.md) | Monolith split into five services, database-per-service, sync versus async |
 | [ADR-0006](docs/adr/0006-hexagonal-ports-adapters.md) | Hexagonal ports and adapters |
@@ -121,3 +126,5 @@ This starts the jar with each configuration, applies the load with `loadtest/Loa
 - `feature/distributed-slice`: Week 10 work (distributed slice, REST contract, OpenAPI, side-channel)
 - `m7-quality`: Week 11 integration branch and pull request target
 - `feature/quality-scenarios`: Week 11 work (quality scenarios, load tests, resilience mitigations, ADR-0008)
+- `m8-architecture-doc`: Week 12 integration branch and pull request target
+- `feature/m2-arc42-and-adrs`: Week 12 work (arc42, ADR-0001 and ADR-0009, ATAM-Light walk, M3 archive)

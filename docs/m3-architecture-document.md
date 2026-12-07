@@ -9,7 +9,7 @@ Milestone 3 architecture archive of the Order Service, assembled in Week 12 (202
 | Repository | `https://github.com/hppyBadrakh/Lab5` |
 | Code baseline commit | `35be887` (`35be8872195691c352fdbf9a3dd79050b4ae73c9`), 2026-11-23, "Merge pull request #4 from feature/quality-scenarios" into `m7-quality` |
 | What the code baseline contains | All production code described here: `src/main`, `pom.xml`, `loadtest/`, `scripts/`. Week 12 changes **no production code**. It adds documentation, one test class (`M3DocumentationAndArchitectureFitnessTest`) and one CI job |
-| Archive commit | Recorded in [section 7](#7-archive-record) after the last Week 12 commit, because a commit cannot contain its own hash |
+| Archive commit | `5731c06` (see [section 7](#7-archive-record)) |
 | Runtime | Temurin JDK 25.0.4, Spring Boot 3.5.16, Resilience4j 2.3.0, springdoc-openapi 2.8.17, ArchUnit 1.4.1 |
 | Build | `./mvnw clean verify`: 200 tests, 0 failures, 0 errors, no compiler warnings under `-Xlint:all` |
 | Deployment | No public deployment. The service runs locally as an executable jar (arc42 [section 7](arc42/index.md#7-deployment-view)) |
@@ -136,5 +136,5 @@ Ordered by the risk they remove ([risks.md](arc42/risks.md)):
 | Archive date | 2026-12-07 |
 | Branch | `feature/m2-arc42-and-adrs`, pull request into `m8-architecture-doc` |
 | Code baseline commit | `35be887` |
-| Archive commit | Written into this row by the follow-up commit "docs(m3): pin archive commit" |
+| Archive commit | `5731c06`: the first commit that contains every M3 artifact listed here and the documentation fitness test. Later commits only add this row, README links and the pull request text |
 | Verified with | `./mvnw clean verify` (200 tests, 0 failures) and the CI "M3 documentation gate" job |
